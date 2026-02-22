@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金比マスター | 高校数学・大学受験対策</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        golden: {
+                            50: '#fdf8eb',
+                            100: '#fbeef0',
+                            200: '#f5d898',
+                            300: '#efbe55',
+                            400: '#eba123',
+                            500: '#e18412',
+                            600: '#c1610e',
+                            700: '#a0480f',
+                            800: '#833913',
+                            900: '#6a3013',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', '"Yu Mincho"', '"Hiragino Mincho ProN"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Styling for mathematical emphasis */
+        .math-box {
+            background-color: #fdf8eb;
+            border-left: 4px solid #eba123;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        .exam-point {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans leading-relaxed">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-slate-900 to-slate-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-golden-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                </svg>
+                黄金比マスター
+            </h1>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-300">
+                <a href="#definition" class="hover:text-golden-300 transition-colors">定義と方程式</a>
+                <a href="#algebra" class="hover:text-golden-300 transition-colors">次数下げ</a>
+                <a href="#geometry" class="hover:text-golden-300 transition-colors">図形への応用</a>
+                <a href="#sequence" class="hover:text-golden-300 transition-colors">数列・極限</a>
+                <a href="#advanced" class="hover:text-golden-300 transition-colors">発展（連分数）</a>
+                <a href="#column" class="hover:text-golden-300 transition-colors">コラム</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-8">
+        
+        <!-- Main Content -->
+        <main class="md:w-3/4 space-y-12">
+            
+            <!-- Intro -->
+            <section class="bg-white rounded-xl shadow-sm p-8 border border-slate-100">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-golden-400 pb-2">はじめに：大学受験における黄金比</h2>
+                <p class="mb-4">
+                    黄金比 $\phi$（ファイ）は、美しいデザインの比率として知られていますが、<strong>大学入試の数学においても極めて頻出のテーマ</strong>です。
+                </p>
+                <p class="mb-4">
+                    「正五角形の辺と対角線の比」「フィボナッチ数列の隣接項の比の極限」「整式の次数下げ」など、図形・代数・数列のあらゆる分野を横断して出題されます。本サイトでは、受験に直結する黄金比の性質を網羅的に解説します。
+                </p>
+            </section>
+
+            <!-- Section 1: Definition -->
+            <section id="definition" class="bg-white rounded-xl shadow-sm p-8 border border-slate-100 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="bg-golden-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
+                    黄金比の定義と基本方程式
+                </h2>
+                
+                <p class="mb-4">線分を $a, b \ (a > b > 0)$ の2つに分割したとき、<strong>「全体 $a+b$ と長い方 $a$ の比が、長い方 $a$ と短い方 $b$ の比に等しい」</strong>という関係が成り立つとき、この比を黄金比と呼びます。</p>
+                
+                <div class="math-box">
+                    <strong>定義式：</strong>
+                    $$(a+b) : a = a : b$$
+                </div>
+
+                <p class="mb-4">ここで、比の値を $x = \frac{a}{b}$ と置きます。外項の積＝内項の積より、</p>
+                <p class="text-center mb-4">
+                    $$a^2 = b(a+b) = ab + b^2$$
+                </p>
+                <p class="mb-4">両辺を $b^2$ で割ると、</p>
+                <p class="text-center mb-4">
+                    $$\left(\frac{a}{b}\right)^2 = \frac{a}{b} + 1 \implies x^2 = x + 1$$
+                </p>
+
+                <div class="exam-point">
+                    <h3 class="font-bold text-green-800 mb-2">💡 入試の要点：黄金比の基本方程式</h3>
+                    <p>黄金比 $\phi$ は、2次方程式 <strong>$x^2 - x - 1 = 0$</strong> の正の解です。</p>
+                    $$\phi = \frac{1 + \sqrt{5}}{2} \approx 1.6180339887...$$
+                </div>
+            </section>
+
+            <!-- Section 2: Algebra -->
+            <section id="algebra" class="bg-white rounded-xl shadow-sm p-8 border border-slate-100 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="bg-golden-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
+                    代数的性質：強力な「次数下げ」
+                </h2>
+                
+                <p class="mb-4">黄金比 $\phi$ は $x^2 - x - 1 = 0$ の解であるため、<strong>$\phi^2 = \phi + 1$</strong> が成り立ちます。これを利用すると、高次式を1次式まで一気に「次数下げ」することができます。</p>
+                
+                <div class="math-box">
+                    \begin{align*}
+                    \phi^2 &= \phi + 1 \\
+                    \phi^3 &= \phi \cdot \phi^2 = \phi(\phi + 1) = \phi^2 + \phi = (\phi + 1) + \phi = 2\phi + 1 \\
+                    \phi^4 &= \phi \cdot \phi^3 = \phi(2\phi + 1) = 2\phi^2 + \phi = 2(\phi + 1) + \phi = 3\phi + 2 \\
+                    \phi^5 &= \phi \cdot \phi^4 = \phi(3\phi + 2) = 3\phi^2 + 2\phi = 3(\phi + 1) + 2\phi = 5\phi + 3
+                    \end{align*}
+                </div>
+
+                <div class="exam-point">
+                    <h3 class="font-bold text-green-800 mb-2">📝 頻出問題例</h3>
+                    <p><strong>問題：</strong> $x = \frac{1+\sqrt{5}}{2}$ のとき、$x^4 - 2x^3 + x^2 + 2x + 1$ の値を求めよ。</p>
+                    <p class="mt-2 text-sm text-slate-600">
+                        <strong>解法：</strong> まともに代入すると計算が煩雑です。<br>
+                        $x^2 - x - 1 = 0$ より、与式を $x^2 - x - 1$ で割ります（整式の割り算）。<br>
+                        $x^4 - 2x^3 + x^2 + 2x + 1 = (x^2 - x - 1)(x^2 - x + 1) + 2x + 2$<br>
+                        $x^2 - x - 1 = 0$ なので、求める値は $2x + 2 = 2\left(\frac{1+\sqrt{5}}{2}\right) + 2 = 3 + \sqrt{5}$ と瞬時に求まります。
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 3: Geometry -->
+            <section id="geometry" class="bg-white rounded-xl shadow-sm p-8 border border-slate-100 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="bg-golden-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span>
+                    図形への応用：黄金長方形・らせん・正五角形
+                </h2>
+                
+                <p class="mb-4">図形問題において、黄金比は「一部を切り取っても元の図形と相似になる（自己相似性）」という美しい性質を生み出します。とくに「黄金長方形」や「黄金三角形」として頻繁に登場します。</p>
+
+                <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3 border-l-4 border-slate-400 pl-3">黄金長方形と黄金らせん</h3>
+                <p class="mb-4">縦と横の比が黄金比 $1 : \phi$ になっている長方形を<strong>黄金長方形</strong>と呼びます。</p>
+                <ul class="list-disc list-inside mb-4 space-y-2 text-slate-700">
+                    <li>この長方形から最大の正方形（一辺 $1$）を切り取ります。</li>
+                    <li>残った小さな長方形の辺の長さは $1$ と $\phi - 1$ になります。</li>
+                    <li>$\phi - 1 = \frac{\sqrt{5}-1}{2} = \frac{1}{\phi}$ なので、辺の比は $1 : \frac{1}{\phi} = \phi : 1$ となり、<strong>残った長方形もまた黄金長方形</strong>になります。</li>
+                </ul>
+                <p class="mb-4">この「正方形を切り取る」操作を無限に繰り返し、各正方形の中に四分の一の円弧を描いてつなぎ合わせると、自然界（オウムガイの殻や台風の渦など）にも見られる美しい<strong>「黄金らせん（対数らせんの一種）」</strong>が完成します。</p>
+
+                <h3 class="text-lg font-bold text-slate-800 mt-8 mb-3 border-l-4 border-slate-400 pl-3">黄金三角形（$36^\circ - 72^\circ - 72^\circ$）</h3>
+                <p class="mb-4">頂角が $36^\circ$、底角が $72^\circ$ の二等辺三角形を考えます（これを<strong>黄金三角形</strong>と呼びます）。等しい2辺の長さを $x$、底辺を $1$ とします。</p>
+                <ul class="list-disc list-inside mb-4 space-y-2 text-slate-700">
+                    <li>一つの底角 $72^\circ$ の二等分線を引きます。</li>
+                    <li>すると、内部に元の三角形と相似な小さな三角形（辺が $1, 1, x-1$）ができます。これも黄金長方形と同じ「自己相似」の構造です。</li>
+                    <li>相似比より、$x : 1 = 1 : (x - 1)$</li>
+                    <li>$x(x - 1) = 1 \implies x^2 - x - 1 = 0$</li>
+                </ul>
+                <p class="mb-4">したがって、等しい辺と底辺の比は黄金比 $\phi : 1$ になります。ここから、<strong>$\cos 36^\circ = \frac{\phi}{2} = \frac{1+\sqrt{5}}{4}$</strong> などの三角比が導出できます。黄金三角形を分割し続けることでも、黄金らせんを描くことができます。</p>
+
+                <h3 class="text-lg font-bold text-slate-800 mt-8 mb-3 border-l-4 border-slate-400 pl-3">正五角形の対角線</h3>
+                <div class="math-box">
+                    <strong>定理：</strong> 1辺の長さが $a$ の正五角形の対角線の長さ $d$ は、<strong>$d = \phi a$</strong> である。
+                </div>
+                <p class="mb-4">正五角形の中に作られる三角形はすべて黄金三角形の組み合わせで構成されているため、辺と対角線の比は必ず黄金比になります。ベクトル問題でも「$\vec{AC} = \phi \vec{AB} + \vec{AE}$」といった変形がよく使われます。</p>
+            </section>
+
+            <!-- Section 4: Sequence -->
+            <section id="sequence" class="bg-white rounded-xl shadow-sm p-8 border border-slate-100 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="bg-golden-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">4</span>
+                    数列・極限：フィボナッチ数列との関係
+                </h2>
+                
+                <p class="mb-4">フィボナッチ数列は $a_1 = 1, a_2 = 1, a_{n+2} = a_{n+1} + a_n$ で定義される数列です。<br>
+                $(1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...)$</p>
+
+                <p class="mb-4">この漸化式の特性方程式は、$x^2 = x + 1$。つまり、<strong>特性方程式の解がまさに黄金比 $\phi$ と $\psi = \frac{1-\sqrt{5}}{2}$</strong> になります。</p>
+
+                <div class="exam-point">
+                    <h3 class="font-bold text-green-800 mb-2">💡 一般項（ビネの公式）と隣接項の比の極限</h3>
+                    <p class="mb-2">特性方程式の解を用いて、フィボナッチ数列の一般項は以下のように表されます（ビネの公式）。</p>
+                    $$a_n = \frac{1}{\sqrt{5}} \left( \phi^n - \psi^n \right) = \frac{1}{\sqrt{5}} \left\{ \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right\}$$
+                    <hr class="my-4 border-green-200">
+                    <p class="mb-2">また、隣接する項の比の極限をとると、黄金比に収束します。これは極限の有名問題です。</p>
+                    $$\lim_{n \to \infty} \frac{a_{n+1}}{a_n} = \phi = \frac{1+\sqrt{5}}{2}$$
+                </div>
+                <p class="text-sm text-slate-600 mt-2">
+                    ※極限の証明：$|\psi| < 1$ であるため、$n \to \infty$ で $\psi^n \to 0$ となることを利用して証明します。
+                </p>
+            </section>
+
+            <!-- Section 5: Advanced -->
+            <section id="advanced" class="bg-white rounded-xl shadow-sm p-8 border border-slate-100 scroll-mt-24 mb-12">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="bg-golden-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">5</span>
+                    発展：連分数と無限多重根号
+                </h2>
+                
+                <p class="mb-4">難関大学の誘導問題などでテーマになることがある、黄金比の美しい数学的表現です。</p>
+
+                <div class="grid md:grid-cols-2 gap-8 mt-6">
+                    <div>
+                        <h3 class="font-bold text-slate-800 mb-2">連分数展開</h3>
+                        <p class="text-sm mb-2">$x^2 - x - 1 = 0 \implies x = 1 + \frac{1}{x}$<br>
+                        この $x$ に式自体を無限に代入し続けると完成します。</p>
+                        $$\phi = 1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{1 + \dots}}}$$
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 mb-2">無限多重根号</h3>
+                        <p class="text-sm mb-2">$x^2 - x - 1 = 0 \implies x = \sqrt{1 + x}$<br>
+                        （$x>0$より）。同様に $x$ を無限に代入します。</p>
+                        $$\phi = \sqrt{1 + \sqrt{1 + \sqrt{1 + \dots}}}$$
+                    </div>
+                </div>
+            </section>
+
+            <!-- Column: Real world examples -->
+            <section id="column" class="bg-golden-50 rounded-xl shadow-sm p-8 border border-golden-200 scroll-mt-24 mb-12">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2 border-b-2 border-golden-300 pb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-golden-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    コラム：日常やアートに潜む「黄金比」と「白銀比」
+                </h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">💳 身近な黄金比（1 : 1.618...）</h3>
+                        <p class="text-slate-700 leading-relaxed">
+                            私たちが日常でよく目にする<strong>クレジットカードや名刺</strong>の縦横比は、ほぼ黄金比になっています。また、歴史的な建造物であるパルテノン神殿の輪郭や、ミロのヴィーナスのプロポーション、ダ・ヴィンチの「モナ・リザ」の構図など、西洋の美術や建築に広く見出されます。さらに、葛飾北斎の<strong>『富岳三十六景 神奈川沖浪裏』</strong>の波の構図にも、黄金比（黄金螺旋）が隠されているという説があり、世界中の芸術家にインスピレーションを与えています。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-lg border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">📄 用紙サイズは「白銀比」（1 : √2）</h3>
+                        <p class="text-slate-700 leading-relaxed mb-3">
+                            一方で、A3やB4といった<strong>A判・B判のコピー用紙</strong>や、法隆寺などの日本の伝統建築によく用いられているのは<strong>白銀比（大和比）</strong>と呼ばれる $1 : \sqrt{2} \approx 1 : 1.414$ の比率です。
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded border-l-4 border-slate-400 text-sm">
+                            <strong class="text-slate-800">【数学的性質】</strong><br>
+                            長方形（縦 $1$、横 $\sqrt{2}$）を半分に折ると、縦 $\frac{\sqrt{2}}{2} = \frac{1}{\sqrt{2}}$、横 $1$ となります。このとき、縦と横の比は $1 : \sqrt{2}$ のままで、<strong>元の長方形と相似</strong>になります。無駄なく紙を裁断できるため、工業規格として世界中で採用されています。この「半分にしても相似」という性質も、入試問題の題材として頻出です。
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Sidebar (Desktop) -->
+        <aside class="hidden md:block md:w-1/4">
+            <div class="sticky top-24 bg-white rounded-xl shadow-sm p-6 border border-slate-100">
+                <h3 class="font-bold text-lg text-slate-800 mb-4 border-b pb-2">目次</h3>
+                <ul class="space-y-3 text-sm text-slate-600">
+                    <li><a href="#definition" class="hover:text-golden-500 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-golden-400"></span>定義と方程式</a></li>
+                    <li><a href="#algebra" class="hover:text-golden-500 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-golden-400"></span>次数下げ（代数）</a></li>
+                    <li><a href="#geometry" class="hover:text-golden-500 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-golden-400"></span>長方形・正五角形（図形）</a></li>
+                    <li><a href="#sequence" class="hover:text-golden-500 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-golden-400"></span>フィボナッチ（数列）</a></li>
+                    <li><a href="#advanced" class="hover:text-golden-500 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-golden-400"></span>連分数・根号（発展）</a></li>
+                    <li><a href="#column" class="hover:text-golden-500 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-golden-400"></span>コラム（日常・アート）</a></li>
+                </ul>
+                <div class="mt-8 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <p class="text-xs font-bold text-slate-500 mb-1">暗記用公式</p>
+                    <p class="text-sm font-mono text-center">$\phi = \frac{1+\sqrt{5}}{2}$</p>
+                    <p class="text-sm font-mono text-center mt-2">$x^2 - x - 1 = 0$</p>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm mt-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>© 2026 黄金比マスター - 大学受験数学応援サイト</p>
+            <p class="mt-2">数式の描画に MathJax を使用しています。</p>
+        </div>
+    </footer>
+
+</body>
+</html>
